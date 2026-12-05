@@ -1,1 +1,444 @@
 
+/* =========================================
+   THE TS ZODIAC — BIRTH CHART GENERATOR
+   ========================================= */
+
+
+/* 1. BRAND COLOURS */
+
+:root {
+    --background: #f8f5f0;
+    --text: #3d3835;
+    --heading: #4a4240;
+    --secondary: #7a706c;
+    --muted: #9a908b;
+    --border: #cfc6c0;
+    --card: #fffdfa;
+    --button: #514844;
+    --divider: #ded6d0;
+    --outline: #e5ddd7;
+}
+
+
+/* 2. GENERAL STYLING */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 45px 20px;
+    background: var(--background);
+    color: var(--text);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.generator {
+    width: 100%;
+    max-width: 680px;
+    margin: 0 auto;
+}
+
+
+/* 3. BRANDING AND HEADER */
+
+.site-header {
+    text-align: center;
+    margin-bottom: 42px;
+}
+
+.brand {
+    font-size: 14px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 18px;
+}
+
+h1 {
+    margin: 0 0 14px;
+    color: var(--heading);
+    font-size: 29px;
+    font-weight: normal;
+    letter-spacing: 1.5px;
+}
+
+.intro {
+    max-width: 540px;
+    margin: 0 auto;
+    color: var(--secondary);
+    font-style: italic;
+    line-height: 1.8;
+}
+
+
+/* 4. BIRTH DETAILS */
+
+.birth-details {
+    max-width: 480px;
+    margin: 0 auto 55px;
+}
+
+.section-heading {
+    margin: 0 0 25px;
+    color: var(--heading);
+    font-size: 16px;
+    font-weight: normal;
+    letter-spacing: 1.5px;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+.form-group {
+    margin-bottom: 22px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: #5a514e;
+    font-size: 12px;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+}
+
+.form-group input {
+    display: block;
+    width: 100%;
+    min-height: 43px;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    background: var(--card);
+    color: var(--heading);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 14px;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: var(--muted);
+    box-shadow: 0 0 0 1px var(--outline);
+}
+
+.form-group input::placeholder {
+    color: #aaa09a;
+}
+
+.field-note {
+    margin: 7px 0 0;
+    color: var(--muted);
+    font-size: 12px;
+    font-style: italic;
+}
+
+
+/* 5. LOCATION SUGGESTIONS */
+
+.location-suggestions {
+    position: relative;
+    z-index: 10;
+    background: var(--card);
+}
+
+.location-suggestions:empty {
+    display: none;
+}
+
+.location-suggestions button {
+    display: block;
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid var(--border);
+    border-top: none;
+    background: var(--card);
+    color: var(--heading);
+    font-family: Georgia, serif;
+    font-size: 13px;
+    text-align: left;
+    cursor: pointer;
+}
+
+.location-suggestions button:hover,
+.location-suggestions button:focus {
+    background: var(--background);
+}
+
+
+/* 6. GENERATE BUTTON */
+
+.generate-wrapper {
+    width: fit-content;
+    margin: 32px auto 15px;
+}
+
+.generate {
+    display: block;
+    padding: 11px 27px;
+    border: 1px solid #8f817a;
+    border-radius: 2px;
+    background: transparent;
+    color: var(--button);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.generate:hover {
+    background: var(--button);
+    color: var(--card);
+}
+
+.generate:focus-visible {
+    outline: 2px solid var(--muted);
+    outline-offset: 4px;
+}
+
+.generate:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.form-error {
+    min-height: 18px;
+    margin: 12px 0 0;
+    color: #96665e;
+    font-size: 13px;
+    text-align: center;
+}
+
+
+/* 7. RESULTS */
+
+.results {
+    margin-top: 55px;
+    animation: cardAppear 0.6s ease-out;
+}
+
+.results[hidden] {
+    display: none;
+}
+
+.results-header {
+    margin-bottom: 35px;
+    text-align: center;
+}
+
+.results-header h2 {
+    margin: 0 0 8px;
+    color: var(--heading);
+    font-size: 23px;
+    font-weight: normal;
+    letter-spacing: 1.5px;
+}
+
+.birth-summary {
+    margin: 0;
+    color: var(--muted);
+    font-size: 12px;
+    letter-spacing: 0.4px;
+}
+
+
+/* 8. RESULTS SECTION HEADINGS */
+
+.results-heading {
+    margin: 0 0 20px;
+    color: var(--heading);
+    font-size: 15px;
+    font-weight: normal;
+    letter-spacing: 1.5px;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+
+/* 9. BIG THREE */
+
+.big-three-section {
+    margin-bottom: 45px;
+}
+
+.big-three-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 13px;
+}
+
+.placement-card {
+    padding: 22px 10px;
+    border: 1px solid var(--border);
+    outline: 1px solid var(--outline);
+    outline-offset: 3px;
+    background: var(--card);
+    text-align: center;
+}
+
+.placement-card h4 {
+    margin: 0 0 10px;
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: normal;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.placement-sign {
+    margin: 0;
+    color: var(--heading);
+    font-size: 19px;
+}
+
+.placement-degree {
+    margin: 5px 0 0;
+    color: var(--secondary);
+    font-size: 12px;
+}
+
+
+/* 10. PLANETARY PLACEMENTS */
+
+.planetary-section,
+.additional-section {
+    margin-bottom: 42px;
+}
+
+.placement-list {
+    padding: 0 12px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    outline: 1px solid var(--outline);
+    outline-offset: 3px;
+}
+
+.placement-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 14px 5px;
+    border-bottom: 1px solid var(--divider);
+}
+
+.placement-row:last-child {
+    border-bottom: none;
+}
+
+.placement-name {
+    color: var(--secondary);
+    font-size: 13px;
+}
+
+.placement-value {
+    color: var(--heading);
+    font-size: 14px;
+    text-align: right;
+}
+
+.placement-value strong {
+    font-weight: normal;
+}
+
+.placement-value small {
+    display: block;
+    margin-top: 2px;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+
+/* 11. RESULTS FOOTER */
+
+.results-footer {
+    margin: 35px 0 50px;
+    text-align: center;
+}
+
+.results-footer .generate {
+    margin: 0 auto;
+}
+
+
+/* 12. MAIN FOOTER */
+
+.footer {
+    margin-top: 50px;
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 0.6px;
+    line-height: 1.9;
+    text-align: center;
+}
+
+
+/* 13. ANIMATIONS */
+
+@keyframes cardAppear {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* 14. MOBILE RESPONSIVENESS */
+
+@media (max-width: 600px) {
+
+    body {
+        padding: 32px 18px;
+    }
+
+    h1 {
+        font-size: 25px;
+    }
+
+    .site-header {
+        margin-bottom: 35px;
+    }
+
+    .intro {
+        font-size: 14px;
+    }
+
+    .big-three-grid {
+        gap: 9px;
+    }
+
+    .placement-card {
+        padding: 18px 5px;
+    }
+
+    .placement-sign {
+        font-size: 16px;
+    }
+
+    .placement-list {
+        padding: 0 9px;
+    }
+
+    .placement-row {
+        padding: 13px 3px;
+    }
+
+    .placement-name,
+    .placement-value {
+        font-size: 12px;
+    }
+
+    .results-header h2 {
+        font-size: 21px;
+    }
+
+}
+

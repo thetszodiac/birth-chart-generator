@@ -190,3 +190,5 @@ birthPlaceInput.addEventListener("input", clearFormError);
 
 console.log("The TS Zodiac Birth Chart Generator is ready.");
 
+alert("Birth chart app is running!");
+

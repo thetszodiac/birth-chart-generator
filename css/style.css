@@ -442,3 +442,13 @@ h1 {
 
 }
 
+
+/* FIX: Keep date and time fields within the page */
+
+.form-group input[type="date"],
+.form-group input[type="time"] {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}

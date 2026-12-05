@@ -20,15 +20,13 @@ const newChartButton = document.getElementById("newChart");
 
 const resultsSection = document.getElementById("results");
 
-const birthPlaceInput = document.getElementById("birthPlace");
+const birthPlaceField = document.getElementById("birthPlace");
 
 
 /* 2. CLEAR ERRORS */
 
 function clearFormError() {
-
     formError.textContent = "";
-
 }
 
 
@@ -40,7 +38,6 @@ async function generateBirthChart(event) {
 
     clearFormError();
 
-
     // Check required information
 
     const birthDate = birthDateInput.value;
@@ -49,16 +46,13 @@ async function generateBirthChart(event) {
 
     const location = window.birthChartLocation;
 
-
-    if (!birthDate || !birthTime || !birthPlaceInput.value.trim()) {
+    if (!birthDate || !birthTime || !birthPlaceField.value.trim()) {
 
         formError.textContent =
             "Please complete all your birth details.";
 
         return;
-
     }
-
 
     // Ensure a recognised birthplace has been selected
 
@@ -67,19 +61,16 @@ async function generateBirthChart(event) {
         formError.textContent =
             "Please select your birthplace from the location suggestions.";
 
-        birthPlaceInput.focus();
+        birthPlaceField.focus();
 
         return;
-
     }
-
 
     // Prevent duplicate submissions
 
     generateButton.disabled = true;
 
     generateButton.textContent = "calculating ✧";
-
 
     try {
 
@@ -91,16 +82,13 @@ async function generateBirthChart(event) {
             location
         );
 
-
         // Display the results
 
         window.renderBirthChartResults(chart);
 
-
         // Keep the results available for future features
 
         window.currentBirthChart = chart;
-
 
     } catch (error) {
 
@@ -114,9 +102,7 @@ async function generateBirthChart(event) {
         generateButton.disabled = false;
 
         generateButton.textContent = "generate ✧";
-
     }
-
 }
 
 
@@ -128,13 +114,11 @@ function resetBirthChart() {
 
     birthChartForm.reset();
 
-
     // Clear the selected location
 
     window.birthChartLocation = null;
 
     window.currentBirthChart = null;
-
 
     // Clear suggestions and errors
 
@@ -144,11 +128,9 @@ function resetBirthChart() {
 
     clearFormError();
 
-
     // Hide previous results
 
     resultsSection.hidden = true;
-
 
     // Return to the form
 
@@ -158,7 +140,6 @@ function resetBirthChart() {
         top: 0,
         behavior: "smooth"
     });
-
 }
 
 
@@ -183,12 +164,9 @@ newChartButton.addEventListener(
 
 });
 
-birthPlaceInput.addEventListener("input", clearFormError);
+birthPlaceField.addEventListener("input", clearFormError);
 
 
 /* 7. INITIALISE */
 
 console.log("The TS Zodiac Birth Chart Generator is ready.");
-
-alert("Birth chart app is running!");
-

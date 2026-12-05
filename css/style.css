@@ -443,12 +443,28 @@ h1 {
 }
 
 
-/* FIX: Keep date and time fields within the page */
+
+/* FIX: Mobile date and time input sizing */
+
+.form-group {
+    width: 100%;
+    min-width: 0;
+}
 
 .form-group input[type="date"],
 .form-group input[type="time"] {
+    display: block;
     width: 100%;
     max-width: 100%;
     min-width: 0;
+    box-sizing: border-box;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+/* Keep all form fields within their containers */
+
+.form-group input {
+    max-width: 100%;
     box-sizing: border-box;
 }

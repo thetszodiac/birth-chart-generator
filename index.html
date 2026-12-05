@@ -1,1 +1,232 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Discover your astrological birth chart with The TS Zodiac. Explore your planetary placements, signs and degrees.">
+
+    <title>Your Birth Chart | The TS Zodiac</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <main class="generator">
+
+        <!-- BRAND -->
+        <header class="site-header">
+            <div class="brand">✧ The TS Zodiac ✧</div>
+
+            <h1>Your Birth Chart</h1>
+
+            <p class="intro">
+                Discover your astrological blueprint.
+                Enter your birth details below to explore
+                your planetary placements and uncover
+                the signs written in your stars.
+            </p>
+        </header>
+
+
+        <!-- BIRTH DETAILS FORM -->
+        <section class="birth-details">
+
+            <h2 class="section-heading">Your Birth Details</h2>
+
+            <form id="birthChartForm">
+
+                <div class="form-group">
+
+                    <label for="birthDate">Date of birth</label>
+
+                    <input
+                        type="date"
+                        id="birthDate"
+                        name="birthDate"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="birthTime">Time of birth</label>
+
+                    <input
+                        type="time"
+                        id="birthTime"
+                        name="birthTime"
+                        required
+                    >
+
+                    <p class="field-note">
+                        For the most accurate results, use your exact birth time.
+                    </p>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="birthPlace">Place of birth</label>
+
+                    <input
+                        type="text"
+                        id="birthPlace"
+                        name="birthPlace"
+                        placeholder="Start typing your birthplace..."
+                        autocomplete="off"
+                        required
+                    >
+
+                    <div
+                        id="locationSuggestions"
+                        class="location-suggestions"
+                        role="listbox"
+                        aria-label="Birthplace suggestions"
+                    ></div>
+
+                    <p class="field-note">
+                        Enter your birth town or city and country.
+                    </p>
+
+                </div>
+
+
+                <div class="generate-wrapper">
+
+                    <button type="submit" class="generate">
+                        generate ✧
+                    </button>
+
+                </div>
+
+                <p id="formError" class="form-error" role="alert"></p>
+
+            </form>
+
+        </section>
+
+
+        <!-- RESULTS -->
+        <section id="results" class="results" hidden>
+
+            <div class="results-header">
+
+                <div class="brand">✧ Your Cosmic Blueprint ✧</div>
+
+                <h2>Your Birth Chart</h2>
+
+                <p id="birthSummary" class="birth-summary"></p>
+
+            </div>
+
+
+            <!-- BIG THREE -->
+            <section class="big-three-section">
+
+                <h3 class="results-heading">Your Big Three</h3>
+
+                <div id="bigThree" class="big-three-grid">
+
+                    <article class="placement-card">
+                        <h4>Sun</h4>
+                        <p class="placement-sign" id="sunSign"></p>
+                        <p class="placement-degree" id="sunDegree"></p>
+                    </article>
+
+                    <article class="placement-card">
+                        <h4>Moon</h4>
+                        <p class="placement-sign" id="moonSign"></p>
+                        <p class="placement-degree" id="moonDegree"></p>
+                    </article>
+
+                    <article class="placement-card">
+                        <h4>Rising</h4>
+                        <p class="placement-sign" id="risingSign"></p>
+                        <p class="placement-degree" id="risingDegree"></p>
+                    </article>
+
+                </div>
+
+            </section>
+
+
+            <!-- PLANETARY PLACEMENTS -->
+            <section class="planetary-section">
+
+                <h3 class="results-heading">
+                    Your Planetary Placements
+                </h3>
+
+                <div id="planetaryPlacements" class="placement-list">
+
+                    <!-- Placements will be generated here -->
+
+                </div>
+
+            </section>
+
+
+            <!-- ADDITIONAL PLACEMENTS -->
+            <section class="additional-section">
+
+                <h3 class="results-heading">
+                    Your Additional Placements
+                </h3>
+
+                <div id="additionalPlacements" class="placement-list">
+
+                    <!-- North Node, Chiron and Lilith -->
+
+                </div>
+
+            </section>
+
+
+            <div class="results-footer">
+
+                <button
+                    type="button"
+                    id="newChart"
+                    class="generate"
+                >
+                    generate another chart ✧
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer class="footer">
+
+            <p>
+                An independent fan project.
+                <br>
+                Not affiliated with Taylor Swift.
+            </p>
+
+            <p>
+                The TS Zodiac
+            </p>
+
+        </footer>
+
+    </main>
+
+
+    <!-- JAVASCRIPT FILES -->
+    <script src="js/locations.js" defer></script>
+    <script src="js/calculations.js" defer></script>
+    <script src="js/results.js" defer></script>
+    <script src="js/app.js" defer></script>
+
+</body>
+</html>
+

@@ -152,7 +152,7 @@ animateGenerateSparkles();
 
         generateButton.disabled = false;
 
-        generateButton.textContent = "generate ✧";
+        generateButton.textContent = "generate 🫶";
     }
 }
 

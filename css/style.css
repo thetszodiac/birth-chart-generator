@@ -500,3 +500,33 @@ h1 {
     }
 }
 
+
+/* NEW CHART TEXT LINK */
+
+.new-chart-prompt {
+    margin: 35px 0 50px;
+    color: var(--secondary);
+    font-size: 13px;
+    font-style: italic;
+    text-align: center;
+}
+
+.text-link {
+    padding: 0;
+    border: none;
+    background: none;
+    color: var(--muted);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: inherit;
+    font-style: italic;
+    text-decoration: underline;
+    text-decoration-color: var(--border);
+    text-underline-offset: 3px;
+    cursor: pointer;
+}
+
+.text-link:hover {
+    color: var(--button);
+    text-decoration-color: var(--button);
+}
+

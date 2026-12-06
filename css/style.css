@@ -548,3 +548,6 @@ h1 {
     text-decoration-color: var(--button);
 }
 
+#birthPlace {
+    scroll-margin-top: 20px;
+}

@@ -23,6 +23,53 @@ const resultsSection = document.getElementById("results");
 const birthPlaceField = document.getElementById("birthPlace");
 
 
+/* 1.5 SPARKLES AROUND GENERATE BUTTON */
+
+function animateGenerateSparkles() {
+
+    // Remove previous sparkles
+
+    document.querySelectorAll(".sparkle").forEach(
+        sparkle => sparkle.remove()
+    );
+
+    // Find the generate button wrapper
+
+    const buttonWrapper = document.querySelector(
+        ".generate-wrapper"
+    );
+
+    // Sparkle positions
+
+    const sparklePositions = [
+        { top: "-12px", left: "-15px", symbol: "✦" },
+        { top: "-15px", right: "-14px", symbol: "✧" },
+        { bottom: "-10px", left: "5px", symbol: "·" },
+        { bottom: "-12px", right: "4px", symbol: "✦" }
+    ];
+
+    // Create the sparkles
+
+    sparklePositions.forEach((position, index) => {
+
+        const sparkle = document.createElement("span");
+
+        sparkle.className = "sparkle";
+
+        sparkle.textContent = position.symbol;
+
+        Object.assign(sparkle.style, position);
+
+        sparkle.style.animationDelay =
+            (index * 0.12) + "s";
+
+        buttonWrapper.appendChild(sparkle);
+
+    });
+
+}
+
+
 /* 2. CLEAR ERRORS */
 
 function clearFormError() {

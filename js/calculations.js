@@ -214,7 +214,7 @@ async function calculateBirthChart(
 
         preparePlacement(
             "lilith",
-            "Mean Black Moon Lilith",
+            "Black Moon Lilith",
             calculated.bodies.lilith
         )
 

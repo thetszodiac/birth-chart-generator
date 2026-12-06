@@ -376,6 +376,20 @@ h1 {
     text-align: center;
 }
 
+.footer a,
+
+.footer a:visited {
+
+    color: #9a908b;
+    text-decoration: none;
+    border-bottom: 1px solid #d1c8c2;
+}
+
+.footer a:hover,
+.footer a:active {
+    color: #514844;
+    border-bottom-color: #514844;
+}
 
 /* 13. ANIMATIONS */
 

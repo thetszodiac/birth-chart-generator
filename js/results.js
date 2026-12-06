@@ -251,14 +251,6 @@ function renderBirthChartResults(chart) {
 
     results.hidden = false;
 
-
-    // Scroll to results
-
-    results.scrollIntoView({
-        behavior: "smooth",
-        block: "start"
-    });
-
 }
 
 

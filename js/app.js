@@ -131,7 +131,11 @@ async function generateBirthChart(event) {
 
         // Display the results
 
-        window.renderBirthChartResults(chart);
+window.renderBirthChartResults(chart);
+
+// Animate sparkles around the generate button
+
+animateGenerateSparkles();
 
         // Keep the results available for future features
 
@@ -180,8 +184,6 @@ function resetBirthChart() {
     resultsSection.hidden = true;
 
     // Return to the form
-
-    birthDateInput.focus();
 
     window.scrollTo({
         top: 0,
